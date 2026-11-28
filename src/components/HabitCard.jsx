@@ -1,5 +1,8 @@
 import {useContext } from 'react';
 import { HabitContext } from '../context/HabitContext';
+import calculateStreak from '../utils/CalculateStreak';
+
+
 
 
 const HabitCard = ({habit}) => {
@@ -8,6 +11,8 @@ const HabitCard = ({habit}) => {
     const today = new Date().toISOString().split("T")[0];
 
     const isCompleted = habit.completedDates.includes(today);
+
+    const streak = calculateStreak(habit.completedDates)
 
   return (
   <div
@@ -38,6 +43,9 @@ const HabitCard = ({habit}) => {
     <p className="text-xs text-gray-400 mt-1">
       Created: {habit.createdAt}
     </p>
+   <p className="text-xs text-gray-400 mt-1">
+  {streak > 0 ? `🔥 ${streak} day streak` : "No active streak"}
+</p>
   </div>
 
  
