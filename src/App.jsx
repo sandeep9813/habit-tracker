@@ -3,9 +3,13 @@ import Dashboard from './pages/Dashboard';
 import Habits from './pages/Habits';
 import Statistics from './pages/Statistics';
 import Navbar from './components/Navbar';
+import HabitProvider from './context/HabitContext';
+
+
 const App = () => {
   return (
-    <div>
+    <HabitProvider>
+      <div>
       <Navbar/>
       <Routes>
 
@@ -14,6 +18,7 @@ const App = () => {
         <Route path ="/statistics" element ={ <Statistics/>}/>
       </Routes>
     </div>
+    </HabitProvider>
   )
 }
 
