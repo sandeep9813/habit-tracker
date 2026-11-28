@@ -1,9 +1,14 @@
-import { createContext, useState } from "react";
+import { createContext, useEffect, useState } from "react";
 
 export const HabitContext = createContext();
 
 const HabitProvider = ({ children }) => {
-  const [habits, setHabits] = useState([]);
+  const [habits, setHabits] = useState(()=>{
+    const savedHabit = JSON.parse(localStorage.getItem('habits'));
+    if(!savedHabit) return []
+
+    return savedHabit;
+  });
 
   const addHabit = (title) => {
     setHabits((prev) => [
@@ -41,6 +46,10 @@ const HabitProvider = ({ children }) => {
     
     });
   };
+
+  useEffect(()=>{
+    localStorage.setItem('habits',JSON.stringify(habits))
+  },[habits])
 
   return (
     <HabitContext.Provider value={{ habits, addHabit, deleteHabit,toggleHabit }}>
