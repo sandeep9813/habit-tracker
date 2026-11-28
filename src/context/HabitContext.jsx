@@ -5,25 +5,46 @@ export const HabitContext = createContext();
 const HabitProvider = ({ children }) => {
   const [habits, setHabits] = useState([]);
 
-  const addHabit =(title)=>{
-    setHabits((prev)=>
-    [...prev,{
+  const addHabit = (title) => {
+    setHabits((prev) => [
+      ...prev,
+      {
         id: Date.now(),
         title,
         completedDates: [],
-        createdAt: new Date().toISOString().split('T')[0]
-    }]
-    )
-  }
+        createdAt: new Date().toISOString().split("T")[0],
+      },
+    ]);
+  };
 
-  const deleteHabit = (id) =>{
-    setHabits((prev)=>
-    prev.filter((item)=> item.id !== id))
-  }
+  const deleteHabit = (id) => {
+    setHabits((prev) => prev.filter((item) => item.id !== id));
+  };
+  const toggleHabit = (id) => {
+    const today = new Date().toISOString().split("T")[0];
+    setHabits((prev) => {
+     return prev.map((habit) => {
+        if (habit.id === id) {
+          const isCompleted = habit.completedDates.includes(today);
+
+          const updatedDates = isCompleted
+            ? 
+                habit.completedDates.filter((date) => date !== today)
+              
+            : [...habit.completedDates, today];
+
+          return { ...habit, completedDates: updatedDates };
+        }
+        return habit;
+       
+      });
+    
+    });
+  };
 
   return (
-    <HabitContext.Provider value={{ habits,addHabit,deleteHabit }}>
-     {children}
+    <HabitContext.Provider value={{ habits, addHabit, deleteHabit,toggleHabit }}>
+      {children}
     </HabitContext.Provider>
   );
 };
