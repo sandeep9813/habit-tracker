@@ -1,11 +1,18 @@
 import { useContext } from "react";
 import { HabitContext } from "../context/HabitContext";
+import HabitForm from "../components/HabitForm";
 
 const Habits = () => {
-    const {habits } = useContext(HabitContext)
+    const {habits } = useContext(HabitContext);
+    
+
+   
   return (
     <div>
-        total habits: {habits.length}
+      <HabitForm/>
+       
+
+       
     </div>
   )
 }

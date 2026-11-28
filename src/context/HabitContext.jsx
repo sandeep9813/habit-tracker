@@ -16,8 +16,13 @@ const HabitProvider = ({ children }) => {
     )
   }
 
+  const deleteHabit = (id) =>{
+    setHabits((prev)=>
+    prev.filter((item)=> item.id !== id))
+  }
+
   return (
-    <HabitContext.Provider value={{ habits,addHabit }}>
+    <HabitContext.Provider value={{ habits,addHabit,deleteHabit }}>
      {children}
     </HabitContext.Provider>
   );
